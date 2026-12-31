@@ -1,0 +1,399 @@
+/* CONFIGURAÇÕES GERAIS */
+
+:root {
+    --bg-primary: #080b16;
+    --bg-secondary: #151b30;
+    --bg-card: #1c233b;
+
+    --primary: #7655ff;
+    --secondary: #a855f7;
+
+    --text: #ffffff;
+    --text-secondary: #b5bdd1;
+
+    --border: rgba(255, 255, 255, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* CONTAINER PRINCIPAL */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            #35206b,
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            #172b50,
+            transparent 45%
+        ),
+        var(--bg-primary);
+}
+
+/* PERSPECTIVA 3D */
+
+.card-wrapper {
+    width: 100%;
+    max-width: 420px;
+    perspective: 1200px;
+}
+
+/* CARTÃO GIRATÓRIO */
+
+.login-card {
+    position: relative;
+    width: 100%;
+    min-height: 440px;
+
+    transform-style: preserve-3d;
+
+    transition: transform 0.9s
+        cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* CLASSE QUE ATIVA O GIRO */
+
+.login-card.flipped {
+    transform: rotateY(180deg);
+}
+
+/* FRENTE E VERSO */
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 35px;
+
+    border-radius: 24px;
+    border: 1px solid var(--border);
+
+    background: var(--bg-card);
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.45),
+        0 0 35px rgba(118, 85, 255, 0.15);
+}
+
+/* FRENTE */
+
+.card-front {
+    text-align: center;
+    align-items: center;
+}
+
+/* VERSO */
+
+.card-back {
+    transform: rotateY(180deg);
+}
+
+/* LOGO */
+
+.logo {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 22px;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    font-size: 38px;
+    font-weight: bold;
+
+    margin-bottom: 20px;
+
+    box-shadow: 0 8px 25px
+        rgba(118, 85, 255, 0.4);
+}
+
+/* TÍTULOS */
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.card-front p,
+.card-back > p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* BOTÃO PRINCIPAL */
+
+.btn-primary {
+    width: 100%;
+    padding: 15px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color: var(--text);
+    font-size: 16px;
+    font-weight: bold;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.02);
+
+    box-shadow: 0 10px 25px
+        rgba(118, 85, 255, 0.5);
+}
+
+.btn-primary:active {
+    transform: scale(0.96);
+}
+
+/* FORMULÁRIO */
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px;
+
+    border-radius: 10px;
+    border: 1px solid var(--border);
+
+    background: var(--bg-secondary);
+    color: var(--text);
+
+    font-size: 15px;
+    outline: none;
+
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary);
+
+    box-shadow: 0 0 12px
+        rgba(118, 85, 255, 0.35);
+}
+
+/* BOTÃO FECHAR */
+
+.btn-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--bg-secondary);
+    color: var(--text);
+
+    font-size: 25px;
+
+    transition: 0.3s;
+}
+
+.btn-close:hover {
+    background: #e74c3c;
+    transform: rotate(90deg);
+}
+
+/* MOSTRAR SENHA */
+
+.senha-container {
+    position: relative;
+}
+
+.senha-container input {
+    padding-right: 80px;
+}
+
+.btn-senha {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+
+    transform: translateY(-50%);
+
+    background: transparent;
+    border: none;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.btn-senha:hover {
+    color: var(--text);
+}
+
+/* MENSAGEM */
+
+#mensagem {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ACESSIBILIDADE */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-card,
+    .btn-primary,
+    .btn-close {
+        transition: none;
+    }
+}
+
+
+/* REGISTRO DO ÂNGULO DA LUZ */
+
+@property --angulo-neon {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+/* CONTORNO DOS DOIS CARTÕES */
+
+.card-front,
+.card-back {
+    border: 3px solid transparent;
+
+    background:
+        linear-gradient(
+            #1c233b,
+            #1c233b
+        ) padding-box,
+
+        conic-gradient(
+            from var(--angulo-neon),
+
+            #1c233b 0deg,
+            #1c233b 210deg,
+
+            #7655ff 250deg,
+            #a855f7 290deg,
+            #00d9ff 320deg,
+            #ffffff 335deg,
+
+            #7655ff 345deg,
+            #1c233b 360deg
+
+        ) border-box;
+
+    animation: contornoNeon 4s linear infinite;
+
+    box-shadow:
+        0 0 15px rgba(118, 85, 255, 0.5),
+        0 0 30px rgba(168, 85, 247, 0.3),
+        0 0 50px rgba(0, 217, 255, 0.15);
+}
+
+/* ANIMAÇÃO DA LUZ GIRATÓRIA */
+
+@keyframes contornoNeon {
+
+    from {
+        --angulo-neon: 0deg;
+    }
+
+    to {
+        --angulo-neon: 360deg;
+    }
+
+}
+
+/* CARTÃO DE ENTRADA */
+
+.card-front {
+    border-radius: 24px;
+}
+
+/* FORMULÁRIO DE LOGIN */
+
+.card-back {
+    border-radius: 24px;
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card-front,
+    .card-back {
+        animation: none;
+    }
+
+}

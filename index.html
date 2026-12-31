@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login 3D</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <div class="card-wrapper">
+
+            <div class="login-card" id="loginCard">
+
+                <!-- FRENTE DO CARTÃO -->
+
+                <section class="card-front">
+
+                    <div class="logo">C</div>
+
+                    <h1>Bem-vindo</h1>
+
+                    <p>
+                        Acesse sua conta para continuar
+                        utilizando nossa plataforma.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        id="abrirLogin">
+                        Entrar na plataforma
+                    </button>
+
+                </section>
+
+                <!-- VERSO DO CARTÃO -->
+
+                <section class="card-back">
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        id="fecharLogin"
+                        aria-label="Fechar login">
+                        &times;
+                    </button>
+
+                    <h1>Login</h1>
+
+                    <p>Informe seus dados de acesso.</p>
+
+                    <form id="formLogin">
+
+                        <div class="input-group">
+
+                            <label for="email">E-mail</label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Digite seu e-mail"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+                        <div class="input-group">
+
+                            <label for="senha">Senha</label>
+
+                            <div class="senha-container">
+
+                                <input
+                                    type="password"
+                                    id="senha"
+                                    placeholder="Digite sua senha"
+                                    autocomplete="current-password"
+                                    required>
+
+                                <button
+                                    type="button"
+                                    id="mostrarSenha"
+                                    class="btn-senha">
+                                    Mostrar
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn-primary">
+                            Acessar conta
+                        </button>
+
+                        <p id="mensagem" role="status"></p>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
