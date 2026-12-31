@@ -1,12 +1,12 @@
 /* CONFIGURAÇÕES GERAIS */
 
 :root {
-    --bg-primary: #080b16;
+    --bg-primary: #0c112286;
     --bg-secondary: #151b30;
     --bg-card: #1c233b;
 
-    --primary: #7655ff;
-    --secondary: #a855f7;
+    --primary: #44434891;
+    --secondary: #36333966;
 
     --text: #ffffff;
     --text-secondary: #b5bdd1;
@@ -48,12 +48,12 @@ button {
     background:
         radial-gradient(
             circle at top left,
-            #35206b,
-            transparent 45%
+            #64452b,
+            transparent 25%
         ),
         radial-gradient(
             circle at bottom right,
-            #172b50,
+            #624a10,
             transparent 45%
         ),
         var(--bg-primary);
@@ -74,6 +74,7 @@ button {
     width: 100%;
     min-height: 440px;
 
+    transform: rotateY(0deg);
     transform-style: preserve-3d;
 
     transition: transform 0.9s
@@ -329,7 +330,7 @@ input:focus-visible {
 
 .card-front,
 .card-back {
-    border: 3px solid transparent;
+    border: 10px solid transparent;
 
     background:
         linear-gradient(
@@ -343,7 +344,7 @@ input:focus-visible {
             #1c233b 0deg,
             #1c233b 210deg,
 
-            #7655ff 250deg,
+            #f75211bc 250deg,
             #a855f7 290deg,
             #00d9ff 320deg,
             #ffffff 335deg,

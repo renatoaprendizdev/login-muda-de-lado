@@ -61,15 +61,7 @@ function fecharFormulario() {
 
 // ABRIR AUTOMATICAMENTE AO ACESSAR
 
-window.addEventListener("load", function () {
 
-    setTimeout(function () {
-
-        abrirFormulario();
-
-    }, 700);
-
-});
 
 
 // BOTÃO ABRIR
