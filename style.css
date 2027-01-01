@@ -63,7 +63,7 @@ button {
 
 .card-wrapper {
     width: 100%;
-    max-width: 420px;
+    max-width: 620px;
     perspective: 1200px;
 }
 
@@ -72,7 +72,7 @@ button {
 .login-card {
     position: relative;
     width: 100%;
-    min-height: 440px;
+    min-height: 620px;
 
     transform: rotateY(0deg);
     transform-style: preserve-3d;
@@ -320,17 +320,38 @@ input:focus-visible {
 
 /* REGISTRO DO ÂNGULO DA LUZ */
 
+/* REGISTRO DA VARIÁVEL DO ÂNGULO DO NEON */
+
+/* @property permite registrar uma variável CSS
+   com um tipo de valor específico.
+   Isso permite animar o ângulo da luz neon. */
+
 @property --angulo-neon {
+
+    /* Define que a variável aceita valores de ângulo.
+       Exemplos: 0deg, 90deg, 180deg e 360deg. */
+
     syntax: "<angle>";
-    initial-value: 0deg;
+
+    /* Define se os elementos filhos podem herdar
+       automaticamente o valor desta variável.
+
+       false = não herda.
+       true  = herda. */
+
     inherits: false;
+
+    /* Define o valor inicial da variável.
+       A animação começa em zero grau. */
+
+    initial-value: 0deg;
 }
 
 /* CONTORNO DOS DOIS CARTÕES */
 
 .card-front,
 .card-back {
-    border: 10px solid transparent;
+    border: 5px solid transparent;
 
     background:
         linear-gradient(
@@ -379,13 +400,19 @@ input:focus-visible {
 /* CARTÃO DE ENTRADA */
 
 .card-front {
-    border-radius: 24px;
+    border-top-right-radius: 24px;
+     border-top-left-radius:200px;
+     border-bottom-right-radius:200px;
+     border-bottom-left-radius:24px;
 }
 
 /* FORMULÁRIO DE LOGIN */
 
 .card-back {
-    border-radius: 24px;
+     border-top-right-radius: 200px;
+     border-top-left-radius:24px;
+     border-bottom-right-radius:24px;
+     border-bottom-left-radius:200px;
 }
 
 /* ACESSIBILIDADE */
